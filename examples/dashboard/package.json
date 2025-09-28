@@ -1,0 +1,68 @@
+{
+  "name": "nui-dashboard-example",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Modern analytics dashboard built with Nuxt UI Framework",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "preview": "nuxt preview",
+    "type-check": "nuxt type-check",
+    "test": "vitest",
+    "test:e2e": "playwright test",
+    "test:coverage": "vitest --coverage",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "generate": "nuxt generate",
+    "analyze": "nuxt analyze"
+  },
+  "dependencies": {
+    "nuxt": "^3.8.0",
+    "vue": "^3.3.0",
+    "@nuxt/ui-framework": "file:../..",
+    "chart.js": "^4.4.0",
+    "vue-chartjs": "^5.3.0",
+    "@vueuse/core": "^10.5.0",
+    "date-fns": "^2.30.0",
+    "pinia": "^2.1.0"
+  },
+  "devDependencies": {
+    "@nuxt/devtools": "latest",
+    "@nuxt/eslint-config": "^0.2.0",
+    "@playwright/test": "^1.39.0",
+    "@types/node": "^20.8.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "@vitest/coverage-v8": "^0.34.0",
+    "eslint": "^8.52.0",
+    "eslint-plugin-vue": "^9.17.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.2.0",
+    "vitest": "^0.34.0",
+    "vue-tsc": "^1.8.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "keywords": [
+    "nuxt",
+    "vue",
+    "dashboard",
+    "analytics",
+    "typescript",
+    "tailwindcss",
+    "ui-framework"
+  ],
+  "author": "Nuxt UI Framework Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nuxt/ui-framework.git",
+    "directory": "examples/dashboard"
+  },
+  "bugs": {
+    "url": "https://github.com/nuxt/ui-framework/issues"
+  },
+  "homepage": "https://github.com/nuxt/ui-framework/tree/main/examples/dashboard#readme"
+}

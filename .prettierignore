@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+dist/
+.nuxt/
+.output/
+
+# Build artifacts
+*.log
+*.tmp
+*.cache
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Storybook build
+.storybook/
+
+# Playwright
+playwright-report/
+test-results/
+playwright/.cache/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp

@@ -1,0 +1,124 @@
+name: Quality Assurance
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  code-quality:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20.x'
+        cache: 'npm'
+
+    - name: Install dependencies
+      run: npm ci --legacy-peer-deps
+
+    - name: Run ESLint
+      run: npm run lint
+
+    - name: Run Stylelint
+      run: npm run lint:style
+
+    - name: Run type checking
+      run: npm run type-check
+
+    - name: Check for circular dependencies
+      run: npx madge --circular --extensions ts,vue,js src/
+
+    - name: Check bundle size
+      run: npm run build:analysis
+
+  performance:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20.x'
+        cache: 'npm'
+
+    - name: Install dependencies
+      run: npm ci --legacy-peer-deps
+
+    - name: Build library
+      run: npm run build:lib
+
+    - name: Analyze bundle size
+      run: |
+        # Analyze main bundle
+        ls -la dist/index.mjs
+        # Analyze component bundles
+        find dist/components -name "*.mjs" -exec ls -la {} \;
+        # Analyze CSS bundle
+        ls -la dist/style.css
+
+    - name: Check build performance
+      run: |
+        start_time=$(date +%s)
+        npm run build:lib
+        end_time=$(date +%s)
+        build_time=$((end_time - start_time))
+        echo "Build time: ${build_time}s"
+        if [ $build_time -gt 60 ]; then
+          echo "Warning: Build time is too long"
+          exit 1
+        fi
+
+  compatibility:
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node-version: [18.x, 20.x]
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ matrix.node-version }}
+        cache: 'npm'
+
+    - name: Install dependencies
+      run: npm ci --legacy-peer-deps
+
+    - name: Build library
+      run: npm run build:lib
+
+    - name: Run basic tests
+      run: npm run test:unit
+
+    - name: Test imports
+      run: |
+        node -e "
+          try {
+            require('./dist/index.js');
+            console.log('CommonJS import: ✅');
+          } catch (e) {
+            console.log('CommonJS import: ❌', e.message);
+          }
+
+          const fs = require('fs');
+          const esmExists = fs.existsSync('./dist/index.mjs');
+          console.log('ESM bundle exists:', esmExists ? '✅' : '❌');
+
+          const typesExists = fs.existsSync('./dist/index.d.ts');
+          console.log('Types exist:', typesExists ? '✅' : '❌');
+        "

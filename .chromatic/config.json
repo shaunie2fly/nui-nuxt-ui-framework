@@ -1,0 +1,10 @@
+{
+  "projectToken": "your-project-token-here",
+  "buildScriptName": "build-storybook",
+  "storybookBaseDir": ".",
+  "exitZeroOnChanges": false,
+  "exitOnceUploaded": true,
+  "autoAcceptChanges": false,
+  "onlyChanged": true,
+  "diffThreshold": 0.005
+}

@@ -1,0 +1,48 @@
+{
+  "extends": "../..//tsconfig.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "jsx": "preserve",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./*"],
+      "@components/*": ["./components/*"],
+      "@composables/*": ["./composables/*"],
+      "@types/*": ["./types/*"],
+      "@assets/*": ["./assets/*"]
+    },
+    "types": [
+      "vite/client",
+      "@nuxt/ui-framework",
+      "chart.js",
+      "vue-chartjs"
+    ]
+  },
+  "include": [
+    "./components/**/*.vue",
+    "./components/**/*.ts",
+    "./layouts/**/*.vue",
+    "./pages/**/*.vue",
+    "./pages/**/*.ts",
+    "./app.vue",
+    "./plugins/**/*.ts",
+    "./composables/**/*.ts",
+    "./types/**/*.ts",
+    "./nuxt.config.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    ".nuxt",
+    ".output",
+    "dist"
+  ]
+}

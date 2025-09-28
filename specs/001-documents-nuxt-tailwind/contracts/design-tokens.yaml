@@ -1,0 +1,700 @@
+# Design Tokens Contract
+# Defines the standardized design token system for the framework
+
+openapi: 3.0.3
+info:
+  title: Nuxt UI Framework Design Tokens
+  description: Standardized design token specifications
+  version: 1.0.0
+
+components:
+  schemas:
+    # Complete token system
+    DesignTokens:
+      type: object
+      required: [colors, typography, spacing, radii, shadows, animations, zIndex]
+      properties:
+        colors:
+          $ref: '#/components/schemas/ColorTokens'
+        typography:
+          $ref: '#/components/schemas/TypographyTokens'
+        spacing:
+          $ref: '#/components/schemas/SpacingTokens'
+        radii:
+          $ref: '#/components/schemas/RadiusTokens'
+        shadows:
+          $ref: '#/components/schemas/ShadowTokens'
+        animations:
+          $ref: '#/components/schemas/AnimationTokens'
+        zIndex:
+          $ref: '#/components/schemas/ZIndexTokens'
+
+    # Color tokens
+    ColorTokens:
+      type: object
+      required: [brand, semantic, neutral, feedback]
+      properties:
+        brand:
+          $ref: '#/components/schemas/BrandColors'
+        semantic:
+          $ref: '#/components/schemas/SemanticColors'
+        neutral:
+          $ref: '#/components/schemas/NeutralColors'
+        feedback:
+          $ref: '#/components/schemas/FeedbackColors'
+
+    BrandColors:
+      type: object
+      required: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900]
+      properties:
+        50:
+          type: string
+          format: color
+          example: "oklch(96% 0.02 260)"
+        100:
+          type: string
+          format: color
+        200:
+          type: string
+          format: color
+        300:
+          type: string
+          format: color
+        400:
+          type: string
+          format: color
+        500:
+          type: string
+          format: color
+        600:
+          type: string
+          format: color
+        700:
+          type: string
+          format: color
+        800:
+          type: string
+          format: color
+        900:
+          type: string
+          format: color
+        950:
+          type: string
+          format: color
+
+    SemanticColors:
+      type: object
+      required: [primary, primaryForeground, background, foreground, muted, mutedForeground, accent, accentForeground, destructive, destructiveForeground, border, ring, input]
+      properties:
+        primary:
+          type: string
+          format: color
+          description: Primary brand color
+        primaryForeground:
+          type: string
+          format: color
+          description: Foreground color for primary elements
+        background:
+          type: string
+          format: color
+          description: Main background color
+        foreground:
+          type: string
+          format: color
+          description: Main text color
+        muted:
+          type: string
+          format: color
+          description: Muted background color
+        mutedForeground:
+          type: string
+          format: color
+          description: Muted text color
+        accent:
+          type: string
+          format: color
+          description: Accent color for highlights
+        accentForeground:
+          type: string
+          format: color
+          description: Foreground for accent elements
+        destructive:
+          type: string
+          format: color
+          description: Destructive action color
+        destructiveForeground:
+          type: string
+          format: color
+          description: Foreground for destructive elements
+        border:
+          type: string
+          format: color
+          description: Border color
+        ring:
+          type: string
+          format: color
+          description: Focus ring color
+        input:
+          type: string
+          format: color
+          description: Input field background color
+
+    NeutralColors:
+      type: object
+      required: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
+      properties:
+        50:
+          type: string
+          format: color
+        100:
+          type: string
+          format: color
+        200:
+          type: string
+          format: color
+        300:
+          type: string
+          format: color
+        400:
+          type: string
+          format: color
+        500:
+          type: string
+          format: color
+        600:
+          type: string
+          format: color
+        700:
+          type: string
+          format: color
+        800:
+          type: string
+          format: color
+        900:
+          type: string
+          format: color
+        950:
+          type: string
+          format: color
+
+    FeedbackColors:
+      type: object
+      required: [success, warning, error, info]
+      properties:
+        success:
+          type: string
+          format: color
+        warning:
+          type: string
+          format: color
+        error:
+          type: string
+          format: color
+        info:
+          type: string
+          format: color
+
+    # Typography tokens
+    TypographyTokens:
+      type: object
+      required: [fontFamily, fontSize, fontWeight, lineHeight, letterSpacing]
+      properties:
+        fontFamily:
+          $ref: '#/components/schemas/FontFamily'
+        fontSize:
+          $ref: '#/components/schemas/FontSize'
+        fontWeight:
+          $ref: '#/components/schemas/FontWeight'
+        lineHeight:
+          $ref: '#/components/schemas/LineHeight'
+        letterSpacing:
+          $ref: '#/components/schemas/LetterSpacing'
+
+    FontFamily:
+      type: object
+      required: [sans, mono]
+      properties:
+        sans:
+          type: array
+          items:
+            type: string
+          example: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto"]
+        mono:
+          type: array
+          items:
+            type: string
+          example: ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas"]
+        serif:
+          type: array
+          items:
+            type: string
+
+    FontSize:
+      type: object
+      required: [xs, sm, base, lg, xl, '2xl', '3xl', '4xl', '5xl', '6xl', '7xl', '8xl', '9xl']
+      properties:
+        xs:
+          type: string
+          example: "0.75rem"
+        sm:
+          type: string
+          example: "0.875rem"
+        base:
+          type: string
+          example: "1rem"
+        lg:
+          type: string
+          example: "1.125rem"
+        xl:
+          type: string
+          example: "1.25rem"
+        '2xl':
+          type: string
+          example: "1.5rem"
+        '3xl':
+          type: string
+          example: "1.875rem"
+        '4xl':
+          type: string
+          example: "2.25rem"
+        '5xl':
+          type: string
+          example: "3rem"
+        '6xl':
+          type: string
+          example: "3.75rem"
+        '7xl':
+          type: string
+          example: "4.5rem"
+        '8xl':
+          type: string
+          example: "6rem"
+        '9xl':
+          type: string
+          example: "8rem"
+
+    FontWeight:
+      type: object
+      required: [thin, extralight, light, normal, medium, semibold, bold, extrabold, black]
+      properties:
+        thin:
+          type: string
+          example: "100"
+        extralight:
+          type: string
+          example: "200"
+        light:
+          type: string
+          example: "300"
+        normal:
+          type: string
+          example: "400"
+        medium:
+          type: string
+          example: "500"
+        semibold:
+          type: string
+          example: "600"
+        bold:
+          type: string
+          example: "700"
+        extrabold:
+          type: string
+          example: "800"
+        black:
+          type: string
+          example: "900"
+
+    LineHeight:
+      type: object
+      required: [none, tight, snug, normal, relaxed, loose]
+      properties:
+        none:
+          type: string
+          example: "1"
+        tight:
+          type: string
+          example: "1.25"
+        snug:
+          type: string
+          example: "1.375"
+        normal:
+          type: string
+          example: "1.5"
+        relaxed:
+          type: string
+          example: "1.625"
+        loose:
+          type: string
+          example: "2"
+
+    LetterSpacing:
+      type: object
+      required: [tighter, tight, normal, wide, wider, widest]
+      properties:
+        tighter:
+          type: string
+          example: "-0.05em"
+        tight:
+          type: string
+          example: "-0.025em"
+        normal:
+          type: string
+          example: "0"
+        wide:
+          type: string
+          example: "0.025em"
+        wider:
+          type: string
+          example: "0.05em"
+        widest:
+          type: string
+          example: "0.1em"
+
+    # Spacing tokens
+    SpacingTokens:
+      type: object
+      required: [px, 0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64, 72, 80, 96]
+      properties:
+        px:
+          type: string
+          example: "1px"
+        0:
+          type: string
+          example: "0"
+        0.5:
+          type: string
+          example: "0.125rem"
+        1:
+          type: string
+          example: "0.25rem"
+        1.5:
+          type: string
+          example: "0.375rem"
+        2:
+          type: string
+          example: "0.5rem"
+        2.5:
+          type: string
+          example: "0.625rem"
+        3:
+          type: string
+          example: "0.75rem"
+        3.5:
+          type: string
+          example: "0.875rem"
+        4:
+          type: string
+          example: "1rem"
+        5:
+          type: string
+          example: "1.25rem"
+        6:
+          type: string
+          example: "1.5rem"
+        7:
+          type: string
+          example: "1.75rem"
+        8:
+          type: string
+          example: "2rem"
+        9:
+          type: string
+          example: "2.25rem"
+        10:
+          type: string
+          example: "2.5rem"
+        11:
+          type: string
+          example: "2.75rem"
+        12:
+          type: string
+          example: "3rem"
+        14:
+          type: string
+          example: "3.5rem"
+        16:
+          type: string
+          example: "4rem"
+        20:
+          type: string
+          example: "5rem"
+        24:
+          type: string
+          example: "6rem"
+        28:
+          type: string
+          example: "7rem"
+        32:
+          type: string
+          example: "8rem"
+        36:
+          type: string
+          example: "9rem"
+        40:
+          type: string
+          example: "10rem"
+        44:
+          type: string
+          example: "11rem"
+        48:
+          type: string
+          example: "12rem"
+        52:
+          type: string
+          example: "13rem"
+        56:
+          type: string
+          example: "14rem"
+        60:
+          type: string
+          example: "15rem"
+        64:
+          type: string
+          example: "16rem"
+        72:
+          type: string
+          example: "18rem"
+        80:
+          type: string
+          example: "20rem"
+        96:
+          type: string
+          example: "24rem"
+
+    # Radius tokens
+    RadiusTokens:
+      type: object
+      required: [none, sm, md, lg, xl, '2xl', '3xl', full]
+      properties:
+        none:
+          type: string
+          example: "0"
+        sm:
+          type: string
+          example: "0.125rem"
+        md:
+          type: string
+          example: "0.375rem"
+        lg:
+          type: string
+          example: "0.5rem"
+        xl:
+          type: string
+          example: "0.75rem"
+        '2xl':
+          type: string
+          example: "1rem"
+        '3xl':
+          type: string
+          example: "1.5rem"
+        full:
+          type: string
+          example: "9999px"
+
+    # Shadow tokens
+    ShadowTokens:
+      type: object
+      required: [sm, md, lg, xl, '2xl', inner, none]
+      properties:
+        sm:
+          type: string
+          example: "0 1px 2px 0 rgb(0 0 0 / 0.05)"
+        md:
+          type: string
+          example: "0 4px 6px -1px rgb(0 0 0 / 0.1)"
+        lg:
+          type: string
+          example: "0 10px 15px -3px rgb(0 0 0 / 0.1)"
+        xl:
+          type: string
+          example: "0 20px 25px -5px rgb(0 0 0 / 0.1)"
+        '2xl':
+          type: string
+          example: "0 25px 50px -12px rgb(0 0 0 / 0.25)"
+        inner:
+          type: string
+          example: "inset 0 2px 4px 0 rgb(0 0 0 / 0.05)"
+        none:
+          type: string
+          example: "0 0 #0000"
+
+    # Animation tokens
+    AnimationTokens:
+      type: object
+      required: [none, spin, ping, pulse, bounce]
+      properties:
+        none:
+          type: string
+          example: "none"
+        spin:
+          type: string
+          example: "spin 1s linear infinite"
+        ping:
+          type: string
+          example: "ping 1s cubic-bezier(0, 0, 0.2, 1) infinite"
+        pulse:
+          type: string
+          example: "pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite"
+        bounce:
+          type: string
+          example: "bounce 1s infinite"
+        duration:
+          $ref: '#/components/schemas/AnimationDuration'
+        easing:
+          $ref: '#/components/schemas/AnimationEasing'
+
+    AnimationDuration:
+      type: object
+      required: [75, 100, 150, 200, 300, 500, 700, 1000]
+      properties:
+        75:
+          type: string
+          example: "75ms"
+        100:
+          type: string
+          example: "100ms"
+        150:
+          type: string
+          example: "150ms"
+        200:
+          type: string
+          example: "200ms"
+        300:
+          type: string
+          example: "300ms"
+        500:
+          type: string
+          example: "500ms"
+        700:
+          type: string
+          example: "700ms"
+        1000:
+          type: string
+          example: "1000ms"
+
+    AnimationEasing:
+      type: object
+      required: [linear, in, out, inOut, easeIn, easeOut, easeInOut]
+      properties:
+        linear:
+          type: string
+          example: "linear"
+        in:
+          type: string
+          example: "ease-in"
+        out:
+          type: string
+          example: "ease-out"
+        inOut:
+          type: string
+          example: "ease-in-out"
+        easeIn:
+          type: string
+          example: "cubic-bezier(0.4, 0, 1, 1)"
+        easeOut:
+          type: string
+          example: "cubic-bezier(0, 0, 0.2, 1)"
+        easeInOut:
+          type: string
+          example: "cubic-bezier(0.4, 0, 0.2, 1)"
+
+    # Z-index tokens
+    ZIndexTokens:
+      type: object
+      required: [auto, base, dropdown, sticky, fixed, overlay, modal, popover, tooltip]
+      properties:
+        auto:
+          type: string
+          example: "auto"
+        base:
+          type: string
+          example: "0"
+        dropdown:
+          type: string
+          example: "1000"
+        sticky:
+          type: string
+          example: "1020"
+        fixed:
+          type: string
+          example: "1030"
+        overlay:
+          type: string
+          example: "1040"
+        modal:
+          type: string
+          example: "1050"
+        popover:
+          type: string
+          example: "1060"
+        tooltip:
+          type: string
+          example: "1070"
+
+paths:
+  # Token validation endpoint
+  /tokens/validate:
+    post:
+      summary: Validate design tokens
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DesignTokens'
+      responses:
+        '200':
+          description: Token validation results
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  valid:
+                    type: boolean
+                  errors:
+                    type: array
+                    items:
+                      type: string
+                  warnings:
+                    type: array
+                    items:
+                      type: string
+
+  # Color contrast validation
+  /tokens/contrast:
+    post:
+      summary: Validate color contrast ratios
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                foreground:
+                  type: string
+                  format: color
+                background:
+                  type: string
+                  format: color
+                level:
+                  type: string
+                  enum: ['AA', 'AAA']
+                  default: 'AA'
+      responses:
+        '200':
+          description: Contrast validation results
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ratio:
+                    type: number
+                    format: float
+                  passes:
+                    type: boolean
+                  level:
+                    type: string

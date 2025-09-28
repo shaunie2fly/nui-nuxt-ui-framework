@@ -1,0 +1,174 @@
+{
+  "name": "@nuxt/ui-framework",
+  "version": "1.0.0",
+  "description": "Comprehensive UI standard for Nuxt + Tailwind v4",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./style.css": "./dist/style.css",
+    "./components/*": {
+      "import": "./dist/components/*.mjs",
+      "require": "./dist/components/*.js",
+      "types": "./dist/components/*.d.ts"
+    },
+    "./composables/*": {
+      "import": "./dist/composables/*.mjs",
+      "require": "./dist/composables/*.js",
+      "types": "./dist/composables/*.d.ts"
+    },
+    "./elements/*": {
+      "import": "./dist/components/elements/*.mjs",
+      "require": "./dist/components/elements/*.js",
+      "types": "./dist/components/elements/*.d.ts"
+    },
+    "./forms/*": {
+      "import": "./dist/components/forms/*.mjs",
+      "require": "./dist/components/forms/*.js",
+      "types": "./dist/components/forms/*.d.ts"
+    },
+    "./layout/*": {
+      "import": "./dist/components/layout/*.mjs",
+      "require": "./dist/components/layout/*.js",
+      "types": "./dist/components/layout/*.d.ts"
+    },
+    "./feedback/*": {
+      "import": "./dist/components/feedback/*.mjs",
+      "require": "./dist/components/feedback/*.js",
+      "types": "./dist/components/feedback/*.d.ts"
+    },
+    "./marketing/*": {
+      "import": "./dist/components/marketing/*.mjs",
+      "require": "./dist/components/marketing/*.js",
+      "types": "./dist/components/marketing/*.d.ts"
+    },
+    "./navigation/*": {
+      "import": "./dist/components/navigation/*.mjs",
+      "require": "./dist/components/navigation/*.js",
+      "types": "./dist/components/navigation/*.d.ts"
+    },
+    "./overlay/*": {
+      "import": "./dist/components/overlay/*.mjs",
+      "require": "./dist/components/overlay/*.js",
+      "types": "./dist/components/overlay/*.d.ts"
+    },
+    "./data-display/*": {
+      "import": "./dist/components/data-display/*.mjs",
+      "require": "./dist/components/data-display/*.js",
+      "types": "./dist/components/data-display/*.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "dev": "vite serve playground --mode development",
+    "build": "vite build",
+    "build:lib": "vite build --mode lib",
+    "build:analysis": "vite build --mode lib && node scripts/bundle-analysis.js",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:e2e": "playwright test",
+    "test:accessibility": "vitest run tests/accessibility",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix --ignore-path .gitignore",
+    "lint:style": "stylelint \"**/*.{css,scss,vue}\" --fix",
+    "type-check": "vue-tsc --noEmit",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "clean": "rimraf dist node_modules/.vite",
+    "prepublishOnly": "npm run build:lib",
+    "release": "npm run build:lib && npm publish",
+    "version": "node version.js $npm_package_version && git add package.json CHANGELOG.md",
+    "postversion": "git push --follow-tags",
+    "release:patch": "node version.js patch",
+    "release:minor": "node version.js minor",
+    "release:major": "node version.js major",
+    "release:pre": "node version.js patch --pre-release"
+  },
+  "keywords": [
+    "nuxt",
+    "vue",
+    "ui",
+    "components",
+    "tailwind",
+    "tailwindcss",
+    "accessibility"
+  ],
+  "author": "Nuxt UI Framework Team",
+  "license": "MIT",
+  "dependencies": {
+    "@headlessui/vue": "^1.7.16",
+    "@iconify-json/lucide": "^1.1.145",
+    "@vueuse/core": "^10.7.2"
+  },
+  "devDependencies": {
+    "@nuxt/devtools": "^1.0.8",
+    "@nuxt/eslint-config": "^0.2.0",
+    "@playwright/test": "^1.40.1",
+    "@storybook/addon-essentials": "^7.6.10",
+    "@storybook/addon-interactions": "^7.6.10",
+    "@storybook/addon-styling": "^1.3.7",
+    "@storybook/blocks": "^7.6.10",
+    "@storybook/vue3": "^7.6.10",
+    "@storybook/vue3-vite": "^7.6.10",
+    "@testing-library/vue": "^8.0.1",
+    "@types/node": "^20.10.6",
+    "@vitejs/plugin-vue": "^4.5.2",
+    "@vitest/coverage-v8": "^1.6.0",
+    "@vue/test-utils": "^2.4.3",
+    "jsdom": "^23.0.1",
+    "autoprefixer": "^10.4.16",
+    "eslint": "^8.56.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-vue": "^9.19.2",
+    "postcss": "^8.4.32",
+    "prettier": "^3.1.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "rimraf": "^5.0.5",
+    "storybook": "^7.6.10",
+    "stylelint": "^16.1.0",
+    "stylelint-config-standard": "^36.0.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.10",
+    "vitest": "^1.1.0",
+    "vue": "^3.4.3",
+    "vue-tsc": "^1.8.27"
+  },
+  "peerDependencies": {
+    "vue": "^3.4.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nuxt/ui-framework.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nuxt/ui-framework/issues"
+  },
+  "homepage": "https://ui.nuxt.com",
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/nuxt"
+  },
+  "sideEffects": [
+    "./dist/style.css",
+    "./src/assets/css/*.css"
+  ]
+}
